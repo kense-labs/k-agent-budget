@@ -1,7 +1,7 @@
 namespace agent_budget;
 
 import std;
-import .internal.core;
+import .internal.agent_budget_core;
 
 struct TokenBudget {
     max_tokens:  i64 = 1000,
@@ -35,7 +35,7 @@ fn reserve_tokens(b: TokenBudget&, tokens: i64) -> BudgetReceipt {
             remaining_calls:  b.max_calls - b.used_calls,
         };
     }
-    let _ = core::can_afford(b.used_tokens, tokens, b.max_tokens);
+    let _ = agent_budget_core::can_afford(b.used_tokens, tokens, b.max_tokens);
     b.used_tokens += tokens;
     b.used_calls += 1;
     return BudgetReceipt {

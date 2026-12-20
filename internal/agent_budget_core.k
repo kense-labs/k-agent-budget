@@ -1,4 +1,4 @@
-namespace core;
+namespace agent_budget_core;
 
 import std;
 

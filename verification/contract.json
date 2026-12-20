@@ -1,0 +1,8 @@
+{
+  "scope": "有状态令牌与调用次数双维度额度管理器，预算耗尽时硬阻断后续请求并保证余额恒非负。",
+  "domain": "已用令牌、调用次数、总上限与新请求额度共 24 组状态。",
+  "mutant": [
+    "    if b.used_tokens + tokens > b.max_tokens || b.used_calls >= b.max_calls {",
+    "    if b.used_tokens + tokens >= b.max_tokens || b.used_calls >= b.max_calls {"
+  ]
+}

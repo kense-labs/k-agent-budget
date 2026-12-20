@@ -1,6 +1,6 @@
 # k-agent-budget
 
-K1770 · 令牌额度管理 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1770 · 令牌额度管理 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 有状态令牌与调用次数双维度额度管理器，预算耗尽时硬阻断后续请求并保证余额恒非负。
 
@@ -11,7 +11,7 @@ K1770 · 令牌额度管理 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import agent_budget;`：
 
 ```sh
-k add kense-labs/k-agent-budget --version "^0.1.0"
+k add kense-labs/k-agent-budget --version "^0.1.1"
 k lock
 k audit
 ```

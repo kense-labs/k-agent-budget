@@ -17,13 +17,13 @@ struct BudgetReceipt {
     remaining_calls:  i64  = 0,
 }
 
-fn budget_diagnostic(rc: i64) -> const u8[:] {
+inline fn budget_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid request token amount or budget config"; }
     return "budget exhausted: subsequent request stopped";
 }
 
-fn reserve_tokens(b: TokenBudget&, tokens: i64) -> BudgetReceipt {
+inline fn reserve_tokens(b: TokenBudget&, tokens: i64) -> BudgetReceipt {
     if tokens < 1 || b.max_tokens < 1 || b.max_calls < 1 || b.used_tokens < 0 || b.used_calls < 0 {
         return BudgetReceipt { ok: false, rc: 1, .. };
     }
